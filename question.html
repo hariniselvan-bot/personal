@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#a00c25,#ff1b7a);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    color:white;
+    overflow:hidden;
+}
+
+h1{
+    font-size:50px;
+    animation:bounce 1.2s infinite alternate;
+}
+
+@keyframes bounce{
+    from{transform:translateY(0);}
+    to{transform:translateY(-15px);}
+}
+
+.buttons{
+    position:relative;
+    width:420px;
+    height:220px;
+    margin-top:40px;
+}
+
+button{
+    padding:18px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:35px;
+    cursor:pointer;
+    transition:transform 0.3s ease;
+}
+
+/* YES */
+#yes{
+    background:white;
+    color:#ff4d6d;
+    position:absolute;
+    left:40px;
+}
+
+/* NO */
+#no{
+    background:black;
+    color:white;
+    position:absolute;
+    right:40px;
+    pointer-events:none; /* cannot click */
+}
+
+/* NICE TRY TEXT */
+#message{
+    margin-top:20px;
+    font-size:22px;
+    opacity:0;
+    transition:opacity 0.3s;
+}
+
+/* HEART EXPLOSION */
+.heart{
+    position:fixed;
+    font-size:22px;
+    pointer-events:none;
+    animation:explode 0.9s ease forwards;
+}
+
+@keyframes explode{
+    from{transform:scale(1); opacity:1;}
+    to{
+        transform:translate(var(--x), var(--y)) scale(0);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💘</h1>
+
+<div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 🥲</button>
+</div>
+
+<div id="message">Nice try 😜</div>
+
+<script>
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const msg = document.getElementById("message");
+
+let yesScale = 1;
+
+/* MOVE NO ONLY WHEN CURSOR GOES NEAR IT */
+document.addEventListener("mousemove", (e)=>{
+    const noRect = no.getBoundingClientRect();
+
+    const distanceX = Math.abs(e.clientX - (noRect.left + noRect.width/2));
+    const distanceY = Math.abs(e.clientY - (noRect.top + noRect.height/2));
+
+    if(distanceX < 80 && distanceY < 60){
+        moveNo();
+    }
+});
+
+/* MOBILE TOUCH */
+document.addEventListener("touchstart", (e)=>{
+    const touch = e.touches[0];
+    const noRect = no.getBoundingClientRect();
+
+    const distanceX = Math.abs(touch.clientX - (noRect.left + noRect.width/2));
+    const distanceY = Math.abs(touch.clientY - (noRect.top + noRect.height/2));
+
+    if(distanceX < 80 && distanceY < 60){
+        moveNo();
+    }
+});
+
+function moveNo(){
+    no.style.left = Math.random()*300 + "px";
+    no.style.top  = Math.random()*140 + "px";
+
+    // show "Nice try"
+    msg.style.opacity = 1;
+    setTimeout(()=>msg.style.opacity=0,600);
+
+    // grow YES
+    yesScale += 0.07;
+    yes.style.transform = `scale(${yesScale})`;
+}
+
+/* YES CLICK → HEART EXPLOSION */
+yes.addEventListener("click", (e)=>{
+    for(let i=0;i<25;i++){
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = e.clientX + "px";
+        heart.style.top  = e.clientY + "px";
+        heart.style.setProperty("--x",(Math.random()*200-100)+"px");
+        heart.style.setProperty("--y",(Math.random()*200-100)+"px");
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),900);
+    }
+
+    setTimeout(()=>{
+        location.href="yes.html";
+    },700);
+});
+</script>
+
+</body>
+</html>

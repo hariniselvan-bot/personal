@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hi ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#b21a36,#b8494d);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    color:white;
+}
+
+/* CENTER CONTAINER */
+.center{
+    text-align:center;
+    animation:fadeSlide 1.5s ease;
+}
+
+.center h1{
+    font-size:52px;
+}
+
+.center p{
+    font-size:24px;
+    margin:15px 0 30px;
+}
+
+/* BUTTON */
+button{
+    padding:20px 45px;
+    font-size:22px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#ff4d6d;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,255,255,0.6);
+    animation:pulse 1.5s infinite;
+}
+
+button:hover{
+    transform:scale(1.15);
+}
+
+/* ANIMATIONS */
+@keyframes pulse{
+    0%{box-shadow:0 0 15px white;}
+    50%{box-shadow:0 0 35px white;}
+    100%{box-shadow:0 0 15px white;}
+}
+
+@keyframes fadeSlide{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* FLOATING HEARTS */
+.heart{
+    position:absolute;
+    font-size:24px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{bottom:-50px; opacity:1;}
+    to{bottom:110%; opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+    <h1>   HELLO LOVE 😁😘</h1>
+    <p>I have a question for you...</p>
+    <button onclick="location.href='question.html'">Click Me 💌</button>
+</div>
+
+<script>
+for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
